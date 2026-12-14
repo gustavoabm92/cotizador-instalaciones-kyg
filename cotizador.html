@@ -111,14 +111,20 @@
                 </p>
             </div>
             <div class="flex flex-col items-stretch sm:items-end gap-2 text-xs">
-                <div class="flex items-center gap-3">
+                <div class="flex flex-col items-stretch sm:items-end gap-2">
+                    <div class="flex items-center justify-end gap-3">
+                        <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
+                            <span class="text-[10px] uppercase text-slate-400 block">Fecha</span>
+                            <span id="cot-fecha" class="font-semibold text-white">—</span>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
+                            <span class="text-[10px] uppercase text-slate-400 block">Elaborado:</span>
+                            <span id="cot-elaborado" class="font-semibold text-white">—</span>
+                        </div>
+                    </div>
                     <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
                         <span class="text-[10px] uppercase text-slate-400 block">COTIZACION #</span>
                         <span id="cot-folio" class="font-extrabold text-cyan-400">COT-0001</span>
-                    </div>
-                    <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
-                        <span class="text-[10px] uppercase text-slate-400 block">Fecha</span>
-                        <span id="cot-fecha" class="font-semibold text-white">—</span>
                     </div>
                 </div>
                 <form onsubmit="buscarPorNumeroCotizacion(event)" class="no-print flex items-center gap-1.5">
@@ -449,12 +455,24 @@
     if (!sesionActiva || !verificarPermisoCotizador(sesionActiva)) {
         window.location.href = encodeURI(LOGIN_URL);
     } else {
+        function actualizarElaboradoPor() {
+            const el = document.getElementById('cot-elaborado');
+            if (!el) return;
+            const sesionActual = obtenerSesionActual();
+            const nombreUsuario = (sesionActual && sesionActual.nombre)
+                ? String(sesionActual.nombre).trim()
+                : ((sesionActiva && sesionActiva.nombre) ? String(sesionActiva.nombre).trim() : '—');
+            el.textContent = nombreUsuario || '—';
+        }
+        window.actualizarElaboradoPor = actualizarElaboradoPor;
+
         document.addEventListener('DOMContentLoaded', () => {
             const badge = document.getElementById('badge-usuario-activo');
             if (badge) {
                 badge.textContent = `${sesionActiva.nombre} (${sesionActiva.rol})`;
                 badge.classList.remove('hidden');
             }
+            actualizarElaboradoPor();
         });
     }
 
@@ -1657,6 +1675,7 @@
         const dEl = document.getElementById('cot-fecha');
         const numInicial = obtenerNumeroFolio();
         actualizarVistaFolio();
+        actualizarElaboradoPor();
         if (dEl) dEl.textContent = formatearFechaDDMMAAAA(new Date());
         cargarEstado();
         cargarCotizacionGuardadaPorNumero(numInicial);
