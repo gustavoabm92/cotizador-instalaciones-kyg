@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Cotizador | INSTALACIONES KYG</title>
+    <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+<!------------------------------------FONDO DECORATIVO SUTIL------------------------------------------->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute -bottom-32 -right-32 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    </div>
+
+<!------------------------------------CABECERA SUPERIOR------------------------------------------->
+    <header class="relative z-10 bg-navy-900/80 backdrop-blur border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/file/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7/view?usp=sharing';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-0.5">
+                </div>
+                <div>
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">
+                        INSTALACIONES <span class="text-cyan-400">KYG</span>
+                    </span>
+                    <p class="text-[11px] text-slate-400">Portal Administrativo Privado</p>
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950 border border-slate-800 text-[11px] font-semibold text-cyan-300">
+                <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                Acceso Restringido
+            </span>
+        </div>
+    </header>
+
+<!------------------------------------TARJETA DE INICIO DE SESIÓN------------------------------------------->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-md rounded-2xl bg-navy-900/95 border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+            
+<!------------------------------------ENCABEZADO DEL LOGIN------------------------------------------->
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/10">
+                    <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/file/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7/view?usp=sharing';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-1">
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white pt-1">
+                    Iniciar Sesión
+                </h1>
+                <p class="text-xs text-slate-400">
+                    Ingresa tus credenciales para acceder al <strong class="text-cyan-400">Cotizador</strong>.
+                </p>
+            </div>
+
+<!------------------------------------MENSAJE DE ALERTA / ERROR------------------------------------------->
+            <div id="login-alerta" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-semibold flex items-center gap-2">
+                <i id="login-alerta-icono" class="fa-solid fa-circle-exclamation shrink-0"></i>
+                <span id="login-alerta-texto"></span>
+            </div>
+
+            <!-- Formulario -->
+            <form id="form-login" onsubmit="iniciarSesion(event)" class="space-y-4" autocomplete="on">
+                <div>
+                    <label for="admin-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Usuario (Correo)
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                            <i class="fa-solid fa-envelope text-cyan-400 text-sm"></i>
+                        </span>
+                        <input type="email"
+                               id="admin-email"
+                               name="email"
+                               required
+                               placeholder="Email"
+                               class="campo-llenado w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-medium focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="admin-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                            Contraseña
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                            <i class="fa-solid fa-lock text-cyan-400 text-sm"></i>
+                        </span>
+                        <input type="password"
+                               id="admin-pass"
+                               name="password"
+                               required
+                               placeholder="Contraseña"
+                               class="campo-llenado w-full pl-10 pr-11 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-medium focus:outline-none">
+                        <button type="button"
+                                onclick="alternarVisibilidadPassword()"
+                                title="Mostrar u ocultar contraseña"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer">
+                            <i id="icono-ojo" class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs pt-0.5">
+                    <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+                        <input type="checkbox" id="recordar-usuario"
+                               class="rounded border-slate-700 bg-navy-950 text-cyan-500 focus:ring-cyan-400 cursor-pointer">
+                        <span>Recordar correo</span>
+                    </label>
+                    <span class="text-slate-500 text-[11px]">Solo personal autorizado</span>
+                </div>
+
+                <button type="submit"
+                        id="btn-ingresar"
+                        class="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 font-extrabold text-sm transition-all inline-flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Ingresar al Cotizador</span>
+                </button>
+            </form>
+
+<!------------------------------------DATOS DE CONTACTO DEL NEGOCIO------------------------------------------->
+            <div class="pt-4 border-t border-slate-800 text-center space-y-1 text-[11px] text-slate-400">
+                <p class="font-semibold text-slate-300">INSTALACIONES KYG · Seguridad y Cómputo</p>
+                <p>
+                    <i class="fa-solid fa-mobile-screen-button text-cyan-400 mr-1"></i>+507 6684-6175
+                    <span class="mx-1.5 text-slate-600">·</span>
+                    <i class="fa-solid fa-envelope text-cyan-400 mr-1"></i>instalacioneskyg@gmail.com
+                </p>
+            </div>
+        </div>
+    </main>
+
+<!------------------------------------PIE DE PÁGINA------------------------------------------->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-navy-900/60 py-4 px-4 text-center text-[11px] text-slate-500">
+        © 2026 INSTALACIONES KYG. Sistema Privado de Cotizaciones.
+    </footer>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        navy: { 950: '#040914', 900: '#0A1628', 800: '#112240', 700: '#1D3557' },
+                        cyan: { 400: '#22D3EE', 500: '#06B6D4', 600: '#0891B2' }
+                    }
+                }
+            }
+        };
+
+        const ADMIN_EMAIL = 'instalacioneskyg@gmail.com';
+        const ADMIN_PASS  = 'AdminKYG2026!';
+        const DESTINO_COTIZADOR = 'cotizador.html';
+        const DESTINO_PQR = 'centro-pqr.html';
+        const USUARIOS_KEY = 'kyg_usuarios_sistema_v1';
+        const SESION_KEY  = 'kyg_admin_sesion_activa_v1';
+        const SESION_USER_KEY = 'kyg_session_user';
+        const EMAIL_MEM_KEY = 'kyg_admin_email_recordado_v1';
+
+        function normalizarCorreo(correo) {
+            return String(correo ?? '').trim().toLowerCase();
+        }
+
+        async function hashSha256(texto) {
+            const valor = String(texto ?? '');
+            if (window.crypto && window.crypto.subtle) {
+                const bytes = new TextEncoder().encode(valor);
+                const digest = await crypto.subtle.digest('SHA-256', bytes);
+                return Array.from(new Uint8Array(digest))
+                    .map((b) => b.toString(16).padStart(2, '0'))
+                    .join('');
+            }
+            return '';
+        }
+
+        function obtenerUsuariosSistema() {
+            try {
+                const raw = localStorage.getItem(USUARIOS_KEY);
+                const lista = raw ? JSON.parse(raw) : [];
+                return Array.isArray(lista) ? lista : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function guardarUsuariosSistema(lista) {
+            try {
+                localStorage.setItem(USUARIOS_KEY, JSON.stringify(lista));
+            } catch (_) {}
+        }
+
+        async function verificarCredenciales(emailNorm, passIngresada) {
+            const usuarios = obtenerUsuariosSistema();
+            const encontrado = usuarios.find(u => normalizarCorreo(u.email) === emailNorm);
+
+            if (encontrado) {
+                if (encontrado.activo === false) {
+                    return { ok: false, motivo: 'Este usuario está desactivado. Contacta al administrador.' };
+                }
+                const passGuardada = String(encontrado.password ?? '');
+                const hashGuardado = String(encontrado.passwordHash ?? '');
+                const hashIngresado = await hashSha256(passIngresada);
+
+                const coincideTexto = passGuardada.length > 0 && passGuardada === passIngresada;
+                const coincideHash = hashGuardado.length > 0 && hashGuardado === hashIngresado;
+
+                if (!coincideTexto && !coincideHash) {
+                    return { ok: false, motivo: 'Contraseña incorrecta. Verifica tus datos.' };
+                }
+
+                const permisos = encontrado.permisos || { cotizador: true, pqr: true };
+                const esAdmin = Boolean(encontrado.protegido || String(encontrado.rol || '').toLowerCase() === 'administrador');
+
+                return {
+                    ok: true,
+                    usuario: {
+                        id: encontrado.id,
+                        email: encontrado.email,
+                        nombre: encontrado.nombre || emailNorm.split('@')[0],
+                        rol: encontrado.rol || (esAdmin ? 'Administrador' : 'Usuario'),
+                        permisos: {
+                            cotizador: esAdmin ? true : Boolean(permisos.cotizador),
+                            pqr: esAdmin ? true : Boolean(permisos.pqr)
+                        },
+                        isAdmin: esAdmin
+                    }
+                };
+            }
+
+            if (emailNorm === normalizarCorreo(ADMIN_EMAIL) && passIngresada === ADMIN_PASS) {
+                const adminObj = {
+                    id: 'usr-admin-principal',
+                    nombre: 'AdminKYG',
+                    email: ADMIN_EMAIL,
+                    password: ADMIN_PASS,
+                    rol: 'Administrador',
+                    permisos: { cotizador: true, pqr: true },
+                    activo: true,
+                    protegido: true,
+                    creadoEn: new Date().toLocaleDateString('es-PA')
+                };
+                guardarUsuariosSistema([adminObj, ...usuarios]);
+                return {
+                    ok: true,
+                    usuario: {
+                        id: adminObj.id,
+                        email: adminObj.email,
+                        nombre: adminObj.nombre,
+                        rol: adminObj.rol,
+                        permisos: adminObj.permisos,
+                        isAdmin: true
+                    }
+                };
+            }
+
+            return { ok: false, motivo: 'Usuario o contraseña incorrectos. Verifica tus datos.' };
+        }
+
+        function mostrarAlerta(mensaje, tipo = 'error') {
+            const box = document.getElementById('login-alerta');
+            const ico = document.getElementById('login-alerta-icono');
+            const txt = document.getElementById('login-alerta-texto');
+            if (!box || !ico || !txt) return;
+
+            box.classList.remove(
+                'hidden',
+                'bg-rose-500/15', 'border-rose-500/40', 'text-rose-300',
+                'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300'
+            );
+
+            if (tipo === 'ok') {
+                box.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+                ico.className = 'fa-solid fa-circle-check shrink-0';
+            } else {
+                box.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-300');
+                ico.className = 'fa-solid fa-circle-exclamation shrink-0';
+            }
+
+            txt.textContent = mensaje;
+        }
+
+        function alternarVisibilidadPassword() {
+            const input = document.getElementById('admin-pass');
+            const icono = document.getElementById('icono-ojo');
+            if (!input || !icono) return;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icono.classList.remove('fa-eye');
+                icono.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icono.classList.remove('fa-eye-slash');
+                icono.classList.add('fa-eye');
+            }
+        }
+
+        async function iniciarSesion(event) {
+            event.preventDefault();
+
+            const emailIngresado = normalizarCorreo(document.getElementById('admin-email')?.value);
+            const passIngresada  = document.getElementById('admin-pass')?.value || '';
+            const recordar       = Boolean(document.getElementById('recordar-usuario')?.checked);
+            const btn            = document.getElementById('btn-ingresar');
+
+            const resultado = await verificarCredenciales(emailIngresado, passIngresada);
+
+            if (resultado.ok && resultado.usuario) {
+                const usr = resultado.usuario;
+                const payloadSesion = {
+                    usuario: usr.email,
+                    email: usr.email,
+                    nombre: usr.nombre,
+                    name: usr.nombre,
+                    rol: usr.rol,
+                    role: usr.isAdmin ? 'admin' : 'user',
+                    isAdmin: usr.isAdmin,
+                    permisos: usr.permisos,
+                    autenticado: true,
+                    inicio: new Date().toISOString()
+                };
+
+                try {
+                    sessionStorage.setItem(SESION_KEY, JSON.stringify(payloadSesion));
+                    sessionStorage.setItem(SESION_USER_KEY, JSON.stringify(payloadSesion));
+                    localStorage.setItem(SESION_USER_KEY, JSON.stringify(payloadSesion));
+
+                    if (recordar) {
+                        localStorage.setItem(EMAIL_MEM_KEY, emailIngresado);
+                    } else {
+                        localStorage.removeItem(EMAIL_MEM_KEY);
+                    }
+                } catch (_) {}
+
+                const destino = usr.permisos?.cotizador
+                    ? DESTINO_COTIZADOR
+                    : (usr.permisos?.pqr ? DESTINO_PQR : DESTINO_COTIZADOR);
+
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Abriendo panel...</span>';
+                }
+
+                mostrarAlerta(`Bienvenido, ${usr.nombre}. Redirigiendo...`, 'ok');
+
+                setTimeout(() => {
+                    window.location.href = encodeURI(destino);
+                }, 400);
+            } else {
+                mostrarAlerta(resultado.motivo || 'Correo o contraseña incorrectos.', 'error');
+                const passEl = document.getElementById('admin-pass');
+                if (passEl) {
+                    passEl.value = '';
+                    passEl.focus();
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let correoRecordado = '';
+            try {
+                correoRecordado = localStorage.getItem(EMAIL_MEM_KEY) || '';
+            } catch (_) {}
+
+            const emailEl = document.getElementById('admin-email');
+            const chk = document.getElementById('recordar-usuario');
+
+            if (correoRecordado) {
+                if (emailEl) emailEl.value = correoRecordado;
+                if (chk) chk.checked = true;
+                document.getElementById('admin-pass')?.focus();
+            } else {
+                if (chk) chk.checked = false;
+                emailEl?.focus();
+            }
+        });
+    </script>
+
+    <style>
+        .campo-llenado {
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .campo-llenado:hover {
+            background-color: #112240;
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.14);
+        }
+    </style>
+</body>
+</html>

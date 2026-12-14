@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador | INSTALACIONES KYG</title>
+    <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+<!--------------------------------------CABECERA PRIVADA-------------------------------------->
+<header class="no-print bg-navy-900/95 border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/file/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7/view?usp=sharing';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-0.5">
+            </div>
+            <div class="truncate">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
+                    <span id="badge-usuario-activo" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-semibold text-cyan-300 truncate max-w-[200px]"></span>
+                </div>
+                <p class="text-[11px] text-slate-400 truncate">Cotizador de Instalaciones KYG</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="btn-ir-atras" type="button" onclick="irAtras()"
+                    class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    title="Número de cotización anterior">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Atrás</span>
+            </button>
+            <button id="btn-ir-siguiente" type="button" onclick="irSiguiente()"
+                    class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    title="Siguiente número de cotización">
+                    <span>Siguiente</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button type="button" onclick="window.print()"
+                    class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-cyan-300 hover:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Imprimir</span>
+            </button>
+            <button type="button" onclick="enviarCotizacion()"
+                    class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-white border border-cyan-400 hover:border-white text-navy-950 text-xs font-extrabold transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    title="Guardar cotización y aumentar consecutivo">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Enviar</span>
+            </button>
+            <button id="btn-cerrar-sesion" type="button" onclick="cerrarSesion()"
+                    class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-rose-500 border border-slate-700 hover:border-rose-500 text-rose-300 hover:text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Cerrar sesión</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!--------------------------------------CONTENIDO PRINCIPAL DEL COTIZADOR-------------------------------------->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+<!--------------------------------------DATOS DE CLIENTES Y FOLIO-------------------------------------->
+    <section class="cot-seccion print-sheet rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-800">
+            <div>
+                <span class="text-[30px] font-bold uppercase tracking-widest text-cyan-400">Cotizador</span>
+                <div class="flex items-center gap-2">
+                    <span class="marca-kyg-print font-extrabold text-sm sm:text-base tracking-tight text-white">INSTALACIONES <span class="marca-kyg-kyg text-cyan-400">KYG</span></span>
+                </div>
+                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button text-cyan-400" aria-hidden="true"></i>
+                        <span>+507 6684-6175</span>
+                    </span>
+                    <span class="text-slate-600">·</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope text-cyan-400" aria-hidden="true"></i>
+                        <span>instalacioneskyg@gmail.com</span>
+                    </span>
+                </p>
+                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-facebook text-cyan-400" aria-hidden="true"></i>
+                        <span>Instalaciones Kyg</span>
+                    </span>
+                    <span class="text-slate-600">·</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-instagram text-cyan-400" aria-hidden="true"></i>
+                        <span>Instalaciones Kyg</span>
+                    </span>
+                </p>
+                <p class="text-xs text-slate-400 mt-1.5">
+                    <a href="https://gustavoabm92.github.io/instalaciones-kyg/index.html" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-cyan-300 hover:text-white underline underline-offset-2 transition-colors">
+                        <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128"
+                             onerror="this.onerror=null; this.src='https://drive.google.com/file/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7/view?usp=sharing';"
+                             alt="Logo INSTALACIONES KYG"
+                             class="w-5 h-5 rounded object-contain bg-[#0b2749] border border-cyan-500/40 p-0.5 shrink-0">
+                        <span>https://gustavoabm92.github.io/instalaciones-kyg/index.html</span>
+                    </a>
+                </p>
+            </div>
+            <div class="flex flex-col items-stretch sm:items-end gap-2 text-xs">
+                <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
+                        <span class="text-[10px] uppercase text-slate-400 block">COTIZACION #</span>
+                        <span id="cot-folio" class="font-extrabold text-cyan-400">COT-0001</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-800">
+                        <span class="text-[10px] uppercase text-slate-400 block">Fecha</span>
+                        <span id="cot-fecha" class="font-semibold text-white">—</span>
+                    </div>
+                </div>
+                <form onsubmit="buscarPorNumeroCotizacion(event)" class="no-print flex items-center gap-1.5">
+                    <label for="buscar-cotizacion-num" class="sr-only">Buscar número de cotización</label>
+                    <input type="text" id="buscar-cotizacion-num" placeholder="N° o COT-2026-000001"
+                           class="campo-llenado w-36 sm:w-44 px-2.5 py-1.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-xs focus:outline-none">
+                    <button id="btn-buscar-cotizacion" type="submit"
+                            class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold transition-all inline-flex items-center gap-1 cursor-pointer"
+                            title="Buscar cotización por número">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Buscar</span>
+                    </button>
+                </form>
+                <p id="busqueda-cot-estado" class="no-print text-[11px] text-cyan-300 hidden"></p>
+            </div>
+        </div>
+
+<!--------------------------------------FILA1: CLIENTE, TELEFONO Y MONEDA-------------------------------------->
+        <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+                <label for="cli-nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Cliente / Empresa
+                </label>
+                <input type="text" id="cli-nombre" oninput="actualizarResumenCabecera()" placeholder="Nombre del cliente" class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none">
+            </div>
+            <div>
+                <label for="cli-tel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Teléfono / WhatsApp
+                </label>
+                <input type="text" id="cli-tel" oninput="actualizarResumenCabecera()" placeholder="+507 6000-0000"
+                        class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none">
+            </div>
+            <div>
+                <label for="cot-moneda" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Moneda (Conversión Automática)
+                </label>
+                <select id="cot-moneda" onchange="cambiarMoneda(this.value)" class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-bold focus:outline-none cursor-pointer">
+                    <option value="">Seleccione moneda</option>
+                    <option value="USD">USD ($) — Dólar Estadounidense</option>
+                    <option value="PAB">PAB (B/.) — Balboa Panameño</option>
+                    <option value="COP">COP ($) — Peso Colombiano</option>
+                    <option value="CRC">CRC (₡) — Colón Costarricense</option>
+                    <option value="MXN">MXN ($) — Peso Mexicano</option>
+                </select>
+            </div>
+        </div>
+
+<!--------------------------------------FILA2: PAIS, PROVINCIA/DEPARTAMENTO/ESTADO Y CIUDAD-------------------------------------->
+        <div class="no-print grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+                <label for="cli-pais" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">País</label>
+                <select id="cli-pais" onchange="cambiarPais(this.value)"
+                        class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-semibold focus:outline-none cursor-pointer">
+                    <option value="">Seleccione País</option>
+                    <option value="PA">Panamá</option>
+                    <option value="CO">Colombia</option>
+                    <option value="CR">Costa Rica</option>
+                    <option value="MX">México</option>
+                    <option value="US">Estados Unidos</option>
+                </select>
+            </div>
+            <div>
+                <label for="cli-depto" id="lbl-depto" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Provincia / Departamento / Estado</label>
+                <select id="cli-depto" onchange="cambiarDepto(this.value)"
+                        class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-semibold focus:outline-none cursor-pointer">
+                    <option value="">Seleccione Provincia</option>
+                </select>
+            </div>
+            <div>
+                <label for="cli-ciudad" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Ciudad</label>
+                <select id="cli-ciudad" onchange="actualizarResumenCabecera()"
+                        class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-semibold focus:outline-none cursor-pointer">
+                    <option value="">Seleccione Ciudad</option>
+                </select>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-navy-950/70 border border-slate-800/90 rounded-xl p-3.5">
+            <div><span class="text-slate-400 block text-[10px] uppercase">Cliente</span><strong id="res-cli-nombre" class="text-white">Sin especificar</strong></div>
+            <div><span class="text-slate-400 block text-[10px] uppercase">Teléfono</span><strong id="res-cli-tel" class="text-cyan-300">Sin especificar</strong></div>
+            <div><span class="text-slate-400 block text-[10px] uppercase">Ubicación</span><strong id="res-cli-ubicacion" class="text-white">Sin especificar</strong></div>
+        </div>
+    </section>
+
+<!--------------------------------------AGREGAR CONCEPTOS-------------------------------------->
+    <section class="cot-seccion no-print rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-cyan-400">Agregar Servicio o Equipo</h3>
+            <button type="button" onclick="vaciarRenglones()" class="text-xs font-bold text-rose-400 hover:text-rose-300 cursor-pointer">
+                Limpiar renglones
+            </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-6">
+                <label for="sel-concepto" class="block text-xs font-semibold text-slate-300 mb-1.5">Catálogo base</label>
+                <select id="sel-concepto" onchange="cargarPrecioCatalogo()"
+                        class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none cursor-pointer">
+                    <option value="" selected>Seleccionar producto</option>
+                    <optgroup label="Cámaras IP">
+                        <option value="Cámara IP Domo/Bullet (Hogar o Comercio)|120">Cámara IP Domo/Bullet Hogar o Comercio</option>
+                        <option value="Cámara IP Visión Nocturna Color / IA|155">Cámara IP Visión Nocturna Color / IA</option>
+                        <option value="Configuración NVR, Red PoE y App Móvil|85">Configuración NVR, Red PoE y App Móvil</option>
+                    </optgroup>
+                    <optgroup label="Cámaras Analógicas HD">
+                        <option value="Cámara Analógica HD / 5MP|75">Cámara Analógica HD / 5MP</option>
+                        <option value="Actualización DVR / Cableado Coaxial|95">Actualización DVR / Cableado Coaxial</option>
+                        <option value="Mantenimiento CCTV y Disco Duro|65">Mantenimiento CCTV y Disco Duro</option>
+                    </optgroup>
+                    <optgroup label="Equipos de Cómputo">
+                        <option value="Mantenimiento Preventivo PC/Laptop|45">Mantenimiento Preventivo PC/Laptop</option>
+                        <option value="Mantenimiento Correctivo / Diagnóstico|55">Mantenimiento Correctivo / Diagnóstico</option>
+                        <option value="Upgrade (SSD / RAM) y Optimización|60">Upgrade (SSD / RAM) y Optimización</option>
+                        <option value="Soporte Técnico Empresarial (Por equipo)|40">Soporte Técnico Empresarial (Por equipo)</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="inp-cant" class="block text-xs font-semibold text-slate-300 mb-1.5">Cantidad</label>
+                <input type="number" id="inp-cant" min="0" max="999" value="0"
+                       class="campo-llenado w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-bold focus:outline-none">
+            </div>
+            <div class="sm:col-span-2">
+                <label for="inp-precio" id="lbl-precio-unit" class="block text-xs font-semibold text-slate-300 mb-1.5">Precio Unit.</label>
+                <input type="number" id="inp-precio" min="0" step="0.01" value="0"
+                       class="campo-llenado w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-bold focus:outline-none">
+            </div>
+            <div class="sm:col-span-2">
+                <button type="button" onclick="agregarRenglon()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 font-extrabold text-sm transition-all cursor-pointer">
+                    + Agregar
+                </button>
+            </div>
+        </div>
+    </section>
+
+<!--------------------------------------TABLAS DE RENGLONES Y TOTALES-------------------------------------->
+    <section class="cot-seccion print-sheet rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-5 shadow-xl">
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-navy-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+                        <th class="py-3 px-4">Concepto</th>
+                        <th class="py-3 px-3 text-center">Cant.</th>
+                        <th class="py-3 px-3 text-right">Unitario</th>
+                        <th class="py-3 px-4 text-right">Subtotal</th>
+                        <th class="no-print py-3 px-2 text-center w-10"></th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-renglones" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="no-print lg:col-span-6 space-y-3 bg-navy-950/70 border border-slate-800 rounded-xl p-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="inp-desc" class="block text-xs font-semibold text-slate-300 mb-1">Descuento (%)</label>
+                        <input type="number" id="inp-desc" min="0" max="100" step="0.5" value="0" oninput="recalcular()"
+                               class="campo-llenado w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label for="inp-imp" id="lbl-impuesto-input" class="block text-xs font-semibold text-slate-300 mb-1">Impuesto %</label>
+                        <input type="number" id="inp-imp" min="0" max="50" step="0.5" value="0" oninput="recalcular()"
+                               class="campo-llenado w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="copiarResumenTexto()"
+                            class="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-cyan-300 hover:text-navy-950 text-xs font-bold transition-all cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i>Copiar
+                    </button>
+                    <button type="button" onclick="abrirWhatsAppCotizacion()"
+                            class="flex-1 min-w-[155px] py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold transition-all cursor-pointer">
+                        <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                    </button>
+                    <button type="button" onclick="enviarPorCorreo()"
+                            class="flex-1 min-w-[155px] py-2.5 px-3 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold transition-all cursor-pointer"
+                            title="Abre tu aplicación de correo con el detalle de la cotización">
+                        <i class="fa-solid fa-envelope mr-1"></i>Correo
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    Al pulsar <strong class="text-slate-200">Enviar por correo</strong> se abre tu app de correo con el texto de la cotización listo. Para adjuntar el <strong class="text-slate-200">PDF</strong>, primero usa <strong class="text-slate-200">Imprimir</strong> → <em>Guardar como PDF</em> y adjúntalo en el correo.
+                </p>
+                <p id="copy-status" class="text-xs text-emerald-400 hidden"></p>
+            </div>
+            <div class="lg:col-span-6 bg-navy-950/90 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
+                <div class="flex justify-between text-slate-300">
+                    <span>Subtotal</span>
+                    <strong id="out-subtotal" class="text-white">$0.00</strong>
+                </div>
+                <div class="flex justify-between text-emerald-300">
+                    <span>Descuento (<span id="out-desc-pct">0</span>%)</span>
+                    <strong id="out-descuento">-$0.00</strong>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                    <span><span id="out-imp-nombre">Impuesto</span> (<span id="out-imp-pct">0</span>%)</span>
+                    <strong id="out-impuesto" class="text-white">$0.00</strong>
+                </div>
+                <div class="flex justify-between items-center pt-2.5 border-t border-slate-800 text-lg font-extrabold text-cyan-400">
+                    <span>Total</span>
+                    <span id="out-total">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!---------------------------COTIZACIONES REALIZADAS (VISTA INTERNA DENTRO DEL COTIZADOR)--------------------------->
+    <section id="panel-cotizaciones-realizadas" class="cot-seccion no-print rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-cyan-400">Cotizaciones Realizadas</h3>
+                    <span id="badge-total-cotizaciones" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">0</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Historial de cotizaciones guardadas en este dispositivo.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="search" id="buscar-cotizacion-realizada" oninput="renderizarCotizacionesRealizadas()" placeholder="Buscar folio, cliente o concepto..."
+                       class="campo-llenado px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-xs focus:outline-none">
+                <button type="button" onclick="limpiarCotizacionesRealizadas()"
+                        class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-rose-400 hover:text-rose-600 text-xs font-bold transition-all cursor-pointer">
+                    Limpiar
+                </button>
+            </div>
+        </div>
+        <div id="lista-cotizaciones-realizadas" class="lista-scroll flex flex-col space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+    </section>
+
+<!---------------------------SOLICITUDES DE COTIZACION (VISTA INTERNA DENTRO DEL COTIZADOR)--------------------------->
+    <section id="panel-solicitudes-recibidas" class="cot-seccion no-print rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-cyan-400">Solicitudes de Cotización</h3>
+                    <span id="badge-total-solicitudes" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">0</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Solicitudes recibidas desde solicitud.html y registros internos en este dispositivo.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="search" id="buscar-solicitud" oninput="renderizarSolicitudesRecibidas()" placeholder="Buscar cliente, folio o servicio..."
+                       class="campo-llenado px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-xs focus:outline-none">
+                <button type="button" onclick="renderizarSolicitudesRecibidas()"
+                        class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-cyan-300 hover:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                        title="Actualizar lista de solicitudes">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Actualizar</span>
+                </button>
+                <button type="button" onclick="toggleNuevaSolicitudRapida()"
+                        class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold transition-all cursor-pointer">
+                        + Registrar solicitud
+                </button>
+                <button type="button" onclick="limpiarSolicitudesRecibidas()"
+                        class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-rose-400 hover:text-rose-600 text-xs font-bold transition-all cursor-pointer">
+                    Limpiar
+                </button>
+            </div>
+        </div>
+        <form id="form-solicitud-rapida" onsubmit="guardarSolicitudRapida(event)" class="hidden rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input type="text" id="sol-nombre" required placeholder="Cliente / Empresa"
+                       class="campo-llenado px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+                <input type="text" id="sol-tel" required placeholder="Teléfono / WhatsApp"
+                       class="campo-llenado px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+                <input type="text" id="sol-ubi" placeholder="Ubicación"
+                       class="campo-llenado px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+                <input type="text" id="sol-srv" required placeholder="Servicio solicitado"
+                       class="campo-llenado px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+            </div>
+            <textarea id="sol-msg" rows="2" required placeholder="Detalles de la solicitud..."
+                      class="campo-llenado w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400"></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleNuevaSolicitudRapida(false)" class="px-3 py-1.5 rounded-lg bg-navy-800 text-slate-300 text-xs font-semibold cursor-pointer">Cancelar</button>
+                <button type="submit" class="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold cursor-pointer">Guardar solicitud</button>
+            </div>
+        </form>
+        <div id="lista-solicitudes-cotizacion" class="lista-scroll flex flex-col space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+    </section>
+</main>
+
+<script>
+//                                              SESION Y ACCESO DE USUARIOS
+    const USUARIOS_KEY = 'kyg_usuarios_sistema_v1';
+    const SESION_ADMIN_KEY = 'kyg_admin_sesion_activa_v1';
+    const SESION_USUARIO_KEY = 'kyg_session_user';
+    const LOGIN_URL = 'index.html';
+
+    function obtenerSesionActual() {
+        try {
+            const raw = sessionStorage.getItem(SESION_ADMIN_KEY) || sessionStorage.getItem(SESION_USUARIO_KEY) || localStorage.getItem(SESION_USUARIO_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return null;
+            if (parsed.autenticado === false) return null;
+            const email = String(parsed.email || parsed.usuario || '').trim().toLowerCase();
+            if (!email) return null;
+            return {
+                ...parsed,
+                email,
+                nombre: parsed.nombre || parsed.name || email.split('@')[0],
+                rol: parsed.rol || parsed.role || 'Usuario',
+                permisos: parsed.permisos || { cotizador: true, pqr: true }
+            };
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function verificarPermisoCotizador(sesion) {
+        if (!sesion) return false;
+        if (sesion.isAdmin === true || String(sesion.rol || '').toLowerCase() === 'administrador') return true;
+        if (sesion.permisos && typeof sesion.permisos.cotizador === 'boolean') {
+            return sesion.permisos.cotizador;
+        }
+        try {
+            const lista = JSON.parse(localStorage.getItem(USUARIOS_KEY) || '[]');
+            if (Array.isArray(lista)) {
+                const usr = lista.find(u => String(u.email || '').trim().toLowerCase() === sesion.email);
+                if (usr) {
+                    if (usr.activo === false) return false;
+                    if (usr.protegido || String(usr.rol || '').toLowerCase() === 'administrador') return true;
+                    return Boolean(usr.permisos?.cotizador);
+                }
+            }
+        } catch (_) {}
+        return true;
+    }
+
+    const sesionActiva = obtenerSesionActual();
+    if (!sesionActiva || !verificarPermisoCotizador(sesionActiva)) {
+        window.location.href = encodeURI(LOGIN_URL);
+    } else {
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('badge-usuario-activo');
+            if (badge) {
+                badge.textContent = `${sesionActiva.nombre} (${sesionActiva.rol})`;
+                badge.classList.remove('hidden');
+            }
+        });
+    }
+
+    function cerrarSesion() {
+        try {
+            sessionStorage.removeItem(SESION_ADMIN_KEY);
+            sessionStorage.removeItem(SESION_USUARIO_KEY);
+            localStorage.removeItem(SESION_USUARIO_KEY);
+        } catch (_) {}
+        window.location.href = encodeURI(LOGIN_URL);
+    }
+    window.cerrarSesion = cerrarSesion;
+
+//                                               COLOR DE PAGINA
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                colors: {
+                    navy: { 950: '#040914', 900: '#0A1628', 800: '#112240', 700: '#1D3557' },
+                    cyan: { 400: '#22D3EE', 500: '#06B6D4', 600: '#0891B2' }
+                }
+            }
+        }
+    };
+
+//                                        DATOS DE CLIENTES Y FOLIO
+    const ESTADO_KEY = 'kyg_cotizador_privado_estado_v1';
+    const FOLIO_KEY = 'kyg_cotizador_privado_folio_v1';
+    const COTIZACIONES_GUARDADAS_KEY = 'kyg_cotizaciones_guardadas_v1';
+    const SOLICITUDES_STORAGE_KEY = 'kyg_cotizaciones_recibidas_v1';
+    const WHATSAPP_NUM = '50766846175';
+
+//                                TAZA DE CONVERSION RELATIVAS A USD(1 USD = RATE)
+    const MONEDAS = {
+        USD: { prefix: '$', locale: 'en-US', decimals: 2, label: 'USD', rate: 1, paisDefault: 'US' },
+        PAB: { prefix: 'B/. ', locale: 'en-US', decimals: 2, label: 'PAB', rate: 1, paisDefault: 'PA' },
+        COP: { prefix: 'COP $', locale: 'es-CO', decimals: 0, label: 'COP', rate: 4200, paisDefault: 'CO' },
+        CRC: { prefix: '₡', locale: 'es-CR', decimals: 2, label: 'CRC', rate: 515, paisDefault: 'CR' },
+        MXN: { prefix: 'MXN $', locale: 'es-MX', decimals: 2, label: 'MXN', rate: 18.5, paisDefault: 'MX' }
+    };
+
+//                                 CONFIGURACION FISCAL Y GEOGRAFICA COMPLETA POR PAIS
+    const PAISES_DATA = {
+        PA: {
+            nombre: 'Panamá',
+            moneda: 'PAB',
+            impNombre: 'ITBMS',
+            impPct: 7,
+            etiquetaDepto: 'Provincia / Comarca',
+            divisiones: {
+                'Panamá': ['Ciudad de Panamá', 'San Miguelito', 'Tocumen', 'Pacora', 'Chepo', 'Taboga'],
+                'Panamá Oeste': ['La Chorrera', 'Arraiján', 'Capira', 'Chame', 'San Carlos'],
+                'Colón': ['Colón', 'Sabanitas', 'Cristóbal', 'Portobelo', 'Santa Isabel', 'Donoso'],
+                'Chiriquí': ['David', 'Boquete', 'Bugaba', 'Puerto Armuelles', 'Dolega', 'Gualaca', 'Tierras Altas'],
+                'Coclé': ['Penonomé', 'Aguadulce', 'Antón', 'Natá', 'La Pintada', 'Olá'],
+                'Veraguas': ['Santiago', 'Soná', 'Atalaya', 'Mariato', 'Santa Fe', 'Cañazas'],
+                'Herrera': ['Chitré', 'Pesé', 'Ocú', 'Parita', 'Las Minas', 'Los Pozos'],
+                'Los Santos': ['Las Tablas', 'Los Santos', 'Pedasí', 'Guararé', 'Tonosí', 'Macaracas'],
+                'Bocas del Toro': ['Bocas del Toro', 'Changuinola', 'Almirante', 'Chiriquí Grande'],
+                'Darién': ['La Palma', 'Metetí', 'Yaviza', 'Santa Fe', 'Garachiné'],
+                'Emberá-Wounaan': ['Unión Chocó', 'Cémaco', 'Sambú'],
+                'Guna Yala': ['El Porvenir', 'Ailigandí', 'Narganá', 'Puerto Obaldía'],
+                'Ngäbe-Buglé': ['Llano Tugrí', 'Kankintú', 'Kusapín', 'Müna', 'Nole Duima']
+            }
+        },
+        CO: {
+            nombre: 'Colombia',
+            moneda: 'COP',
+            impNombre: 'IVA',
+            impPct: 19,
+            etiquetaDepto: 'Departamento',
+            divisiones: {
+                'Bogotá D.C.': ['Bogotá'],
+                'Antioquia': ['Medellín', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo'],
+                'Valle del Cauca': ['Cali', 'Palmira', 'Buenaventura', 'Tuluá', 'Cartago', 'Buga', 'Jamundí'],
+                'Atlántico': ['Barranquilla', 'Soledad', 'Malambo', 'Sabanalarga', 'Puerto Colombia'],
+                'Santander': ['Bucaramanga', 'Floridablanca', 'Girón', 'Piedecuesta', 'Barrancabermeja', 'San Gil'],
+                'Cundinamarca': ['Soacha', 'Chía', 'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Mosquera'],
+                'Bolívar': ['Cartagena', 'Magangué', 'Turbaco', 'El Carmen de Bolívar', 'Arjona'],
+                'Norte de Santander': ['Cúcuta', 'Ocaña', 'Pamplona', 'Villa del Rosario', 'Los Patios'],
+                'Tolima': ['Ibagué', 'Espinal', 'Melgar', 'Honda', 'Líbano'],
+                'Risaralda': ['Pereira', 'Dosquebradas', 'Santa Rosa de Cabal', 'La Virginia'],
+                'Caldas': ['Manizales', 'La Dorada', 'Chinchiná', 'Villamaría'],
+                'Quindío': ['Armenia', 'Calarcá', 'Montenegro', 'La Tebaida', 'Quimbaya'],
+                'Meta': ['Villavicencio', 'Acacías', 'Granada', 'Puerto López'],
+                'Huila': ['Neiva', 'Pitalito', 'Garzón', 'La Plata'],
+                'Nariño': ['Pasto', 'Tumaco', 'Ipiales', 'Túquerres'],
+                'Cauca': ['Popayán', 'Santander de Quilichao', 'Puerto Tejada', 'Patía'],
+                'Córdoba': ['Montería', 'Lorica', 'Sahagún', 'Cereté', 'Montelíbano'],
+                'Magdalena': ['Santa Marta', 'Ciénaga', 'Fundación', 'El Banco'],
+                'Cesar': ['Valledupar', 'Aguachica', 'Agustín Codazzi', 'Bosconia'],
+                'Boyacá': ['Tunja', 'Duitama', 'Sogamoso', 'Chiquinquirá', 'Paipa'],
+                'Sucre': ['Sincelejo', 'Corozal', 'San Marcos', 'Tolú'],
+                'La Guajira': ['Riohacha', 'Maicao', 'Uribia', 'San Juan del Cesar'],
+                'Casanare': ['Yopal', 'Aguazul', 'Villanueva', 'Paz de Ariporo'],
+                'Caquetá': ['Florencia', 'San Vicente del Caguán', 'Cartagena del Chairá'],
+                'Putumayo': ['Mocoa', 'Puerto Asís', 'Orito', 'Valle del Guamuez'],
+                'Arauca': ['Arauca', 'Saravena', 'Tame', 'Arauquita'],
+                'Chocó': ['Quibdó', 'Istmina', 'Tadó', 'Condoto'],
+                'Amazonas': ['Leticia', 'Puerto Nariño'],
+                'Guainía': ['Inírida'],
+                'Guaviare': ['San José del Guaviare', 'El Retorno'],
+                'San Andrés y Providencia': ['San Andrés', 'Providencia'],
+                'Vaupés': ['Mitú'],
+                'Vichada': ['Puerto Carreño', 'Cumaribo']
+            }
+        },
+        CR: {
+            nombre: 'Costa Rica',
+            moneda: 'CRC',
+            impNombre: 'IVA',
+            impPct: 13,
+            etiquetaDepto: 'Provincia',
+            divisiones: {
+                'San José': ['San José', 'Escazú', 'Desamparados', 'Puriscal', 'Goicoechea', 'Santa Ana', 'Alajuelita', 'Tibás', 'Moravia', 'Montes de Oca', 'Curridabat', 'Pérez Zeledón'],
+                'Alajuela': ['Alajuela', 'San Ramón', 'Grecia', 'San Mateo', 'Atenas', 'Naranjo', 'Palmares', 'Poás', 'Orotina', 'San Carlos', 'Zarcero', 'Upala'],
+                'Cartago': ['Cartago', 'Paraíso', 'La Unión', 'Jiménez', 'Turrialba', 'Alvarado', 'Oreamuno', 'El Guarco'],
+                'Heredia': ['Heredia', 'Barva', 'Santo Domingo', 'Santa Bárbara', 'San Rafael', 'San Isidro', 'Belén', 'Flores', 'San Pablo', 'Sarapiquí'],
+                'Guanacaste': ['Liberia', 'Nicoya', 'Santa Cruz', 'Bagaces', 'Carrillo', 'Cañas', 'Abangares', 'Tilarán', 'Nandayure', 'La Cruz', 'Hojancha'],
+                'Puntarenas': ['Puntarenas', 'Esparza', 'Buenos Aires', 'Montes de Oro', 'Osa', 'Quepos', 'Golfito', 'Coto Brus', 'Parrita', 'Corredores', 'Garabito'],
+                'Limón': ['Limón', 'Pococí', 'Siquirres', 'Talamanca', 'Matina', 'Guácimo']
+            }
+        },
+        MX: {
+            nombre: 'México',
+            moneda: 'MXN',
+            impNombre: 'IVA',
+            impPct: 16,
+            etiquetaDepto: 'Estado',
+            divisiones: {
+                'Ciudad de México': ['Ciudad de México', 'Coyoacán', 'Iztapalapa', 'Gustavo A. Madero', 'Cuauhtémoc', 'Benito Juárez', 'Miguel Hidalgo', 'Álvaro Obregón'],
+                'Aguascalientes': ['Aguascalientes', 'Jesús María', 'Calvillo', 'Rincón de Romos'],
+                'Baja California': ['Tijuana', 'Mexicali', 'Ensenada', 'Rosarito', 'Tecate'],
+                'Baja California Sur': ['La Paz', 'Cabo San Lucas', 'San José del Cabo', 'Ciudad Constitución'],
+                'Campeche': ['San Francisco de Campeche', 'Ciudad del Carmen', 'Champotón'],
+                'Chiapas': ['Tuxtla Gutiérrez', 'Tapachula', 'San Cristóbal de las Casas', 'Comitán', 'Palenque'],
+                'Chihuahua': ['Chihuahua', 'Ciudad Juárez', 'Cuauhtémoc', 'Delicias', 'Parral'],
+                'Coahuila': ['Saltillo', 'Torreón', 'Monclova', 'Piedras Negras', 'Acuña'],
+                'Colima': ['Colima', 'Manzanillo', 'Tecomán', 'Villa de Álvarez'],
+                'Durango': ['Victoria de Durango', 'Gómez Palacio', 'Lerdo'],
+                'Estado de México': ['Toluca', 'Ecatepec', 'Nezahualcóyotl', 'Naucalpan', 'Tlalnepantla', 'Metepec', 'Texcoco'],
+                'Guanajuato': ['León', 'Irapuato', 'Celaya', 'Salamanca', 'Guanajuato', 'San Miguel de Allende'],
+                'Guerrero': ['Acapulco', 'Chilpancingo', 'Iguala', 'Zihuatanejo', 'Taxco'],
+                'Hidalgo': ['Pachuca', 'Tulancingo', 'Tula de Allende', 'Tizayuca'],
+                'Jalisco': ['Guadalajara', 'Zapopan', 'Tlaquepaque', 'Tonalá', 'Puerto Vallarta', 'Tlajomulco', 'Lagos de Moreno'],
+                'Michoacán': ['Morelia', 'Uruapan', 'Zamora', 'Lázaro Cárdenas', 'Pátzcuaro'],
+                'Morelos': ['Cuernavaca', 'Jiutepec', 'Cuautla', 'Temixco'],
+                'Nayarit': ['Tepic', 'Bahía de Banderas', 'Santiago Ixcuintla', 'Compostela'],
+                'Nuevo León': ['Monterrey', 'Guadalupe', 'Apodaca', 'San Nicolás de los Garza', 'San Pedro Garza García', 'Santa Catarina', 'Escobedo'],
+                'Oaxaca': ['Oaxaca de Juárez', 'Salina Cruz', 'Tuxtepec', 'Juchitán', 'Huatulco'],
+                'Puebla': ['Puebla', 'Tehuacán', 'San Martín Texmelucan', 'Atlixco', 'Cholula'],
+                'Querétaro': ['Santiago de Querétaro', 'San Juan del Río', 'Corregidora', 'El Marqués'],
+                'Quintana Roo': ['Cancún', 'Playa del Carmen', 'Chetumal', 'Cozumel', 'Tulum'],
+                'San Luis Potosí': ['San Luis Potosí', 'Soledad de Graciano Sánchez', 'Ciudad Valles', 'Matehuala'],
+                'Sinaloa': ['Culiacán', 'Mazatlán', 'Los Mochis', 'Guasave'],
+                'Sonora': ['Hermosillo', 'Ciudad Obregón', 'Nogales', 'San Luis Río Colorado', 'Guaymas'],
+                'Tabasco': ['Villahermosa', 'Cárdenas', 'Comalcalco', 'Paraíso'],
+                'Tamaulipas': ['Reynosa', 'Matamoros', 'Nuevo Laredo', 'Tampico', 'Ciudad Victoria'],
+                'Tlaxcala': ['Tlaxcala', 'Apizaco', 'Huamantla', 'Chiautempan'],
+                'Veracruz': ['Veracruz', 'Xalapa', 'Coatzacoalcos', 'Córdoba', 'Poza Rica', 'Orizaba', 'Boca del Río'],
+                'Yucatán': ['Mérida', 'Valladolid', 'Tizimín', 'Progreso'],
+                'Zacatecas': ['Zacatecas', 'Fresnillo', 'Guadalupe', 'Jerez']
+            }
+        },
+        US: {
+            nombre: 'Estados Unidos',
+            moneda: 'USD',
+            impNombre: 'Sales Tax',
+            impPct: 7,
+            etiquetaDepto: 'Estado (State)',
+            divisiones: {
+                'Florida': ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Fort Lauderdale'],
+                'Texas': ['Houston', 'Dallas', 'Austin', 'San Antonio', 'El Paso'],
+                'California': ['Los Ángeles', 'San Diego', 'San Francisco', 'San José', 'Sacramento'],
+                'New York': ['Nueva York', 'Buffalo', 'Rochester', 'Albany'],
+                'Illinois': ['Chicago', 'Aurora', 'Naperville'],
+                'Georgia': ['Atlanta', 'Savannah', 'Augusta'],
+                'Arizona': ['Phoenix', 'Tucson', 'Mesa'],
+                'Washington': ['Seattle', 'Tacoma', 'Spokane']
+            }
+        }
+    };
+
+    let renglones = [];
+    let moneda = '';
+    let pais = '';
+    let folioBuscadoFiltro = '';
+
+    function obtenerCfgMoneda(monKey = moneda) {
+        return (monKey && Object.prototype.hasOwnProperty.call(MONEDAS, monKey))
+            ? MONEDAS[monKey]
+            : MONEDAS.USD;
+    }
+
+    function esc(s) {
+        return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function redondearMoneda(valor, monKey = moneda) {
+        const cfg = obtenerCfgMoneda(monKey);
+        const factor = Math.pow(10, cfg.decimals);
+        return Math.round((Number(valor) || 0) * factor) / factor;
+    }
+
+    function fmt(n, monKey = moneda) {
+        const cfg = obtenerCfgMoneda(monKey);
+        const v = Number.isFinite(n) ? n : 0;
+        const formatted = v.toLocaleString(cfg.locale, {
+            minimumFractionDigits: cfg.decimals,
+            maximumFractionDigits: cfg.decimals
+        });
+        return `${cfg.prefix}${formatted}`;
+    }
+
+    function formatearFechaDDMMAAAA(fecha = new Date()) {
+        const dd = String(fecha.getDate()).padStart(2, '0');
+        const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+        const aaaa = String(fecha.getFullYear());
+        return `${dd}/${mm}/${aaaa}`;
+    }
+
+    function obtenerNumeroFolio() {
+        const num = parseInt(localStorage.getItem(FOLIO_KEY) || '1', 10);
+        return Number.isFinite(num) && num >= 1 ? num : 1;
+    }
+
+    function guardarNumeroFolio(num) {
+        const limpio = Math.max(1, parseInt(num, 10) || 1);
+        try {
+            localStorage.setItem(FOLIO_KEY, String(limpio));
+        } catch (_) {}
+        return limpio;
+    }
+
+    function formatearFolioDesdeNumero(num) {
+        const limpio = Math.max(1, parseInt(num, 10) || 1);
+        return `COT-2026-${String(limpio).padStart(6, '0')}`;
+    }
+
+    function folioActual() {
+        return formatearFolioDesdeNumero(obtenerNumeroFolio());
+    }
+
+    function parsearNumeroCotizacion(entrada) {
+        const texto = String(entrada ?? '').trim();
+        if (!texto) return null;
+        const matchFolio = texto.match(/COT(?:-\d{4})?-0*([1-9]\d*)/i) || texto.match(/0*([1-9]\d*)/);
+        if (!matchFolio) return null;
+        const num = parseInt(matchFolio[1], 10);
+        return Number.isFinite(num) && num >= 1 ? num : null;
+    }
+
+    function obtenerCotizacionesGuardadas() {
+        try {
+            const raw = localStorage.getItem(COTIZACIONES_GUARDADAS_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarCotizacionesLista(lista) {
+        try {
+            localStorage.setItem(COTIZACIONES_GUARDADAS_KEY, JSON.stringify(lista));
+        } catch (_) {}
+    }
+
+    function guardarCotizacionActual() {
+        const num = obtenerNumeroFolio();
+        const folio = formatearFolioDesdeNumero(num);
+        const fecha = (document.getElementById('cot-fecha')?.textContent || '').trim() || formatearFechaDDMMAAAA(new Date());
+        const cliNombre = (document.getElementById('cli-nombre')?.value || '').trim();
+        const cliTel = (document.getElementById('cli-tel')?.value || '').trim();
+        const depto = document.getElementById('cli-depto')?.value || '';
+        const ciudad = document.getElementById('cli-ciudad')?.value || '';
+        const descPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('inp-desc')?.value || '0') || 0));
+        const impPct = (!pais || !PAISES_DATA[pais])
+            ? 0
+            : Math.max(0, Math.min(50, parseFloat(document.getElementById('inp-imp')?.value || '0') || 0));
+        const t = totales();
+        const autor = obtenerSesionActual()?.email || 'sistema';
+
+        const registro = {
+            numero: num,
+            folio,
+            fecha,
+            guardadaEn: new Date().toISOString(),
+            creadoPor: autor,
+            cliente: cliNombre,
+            telefono: cliTel,
+            pais,
+            depto,
+            ciudad,
+            ubicacion: obtenerTextoUbicacion(),
+            moneda,
+            descPct,
+            impPct,
+            renglones: renglones.map(r => ({
+                id: r.id,
+                concepto: r.concepto,
+                cant: Number(r.cant) || 0,
+                baseUsd: Number(r.baseUsd) || 0,
+                precio: Number(r.precio) || 0
+            })),
+            totales: {
+                subtotal: t.subtotal,
+                desc: t.desc,
+                imp: t.imp,
+                total: t.total
+            }
+        };
+
+        const lista = obtenerCotizacionesGuardadas().filter(c =>
+            String(c.folio || '').toUpperCase() !== folio.toUpperCase() &&
+            Number(c.numero) !== num
+        );
+        lista.unshift(registro);
+        guardarCotizacionesLista(lista.slice(0, 500));
+        renderizarCotizacionesRealizadas();
+        return registro;
+    }
+
+    function cargarCotizacionGuardadaPorNumero(num) {
+        const cot = obtenerCotizacionesGuardadas().find(c =>
+            Number(c.numero) === num || parsearNumeroCotizacion(c.folio) === num
+        );
+        if (!cot) return false;
+
+        if (document.getElementById('cli-nombre')) document.getElementById('cli-nombre').value = cot.cliente || '';
+        if (document.getElementById('cli-tel')) document.getElementById('cli-tel').value = cot.telefono || '';
+
+        if (cot.pais && PAISES_DATA[cot.pais]) {
+            pais = cot.pais;
+            const selPais = document.getElementById('cli-pais');
+            if (selPais) selPais.value = pais;
+            poblarDepartamentos(pais, cot.depto || '', cot.ciudad || '');
+            actualizarEtiquetasImpuesto(pais, false);
+        } else {
+            pais = '';
+            const selPais = document.getElementById('cli-pais');
+            if (selPais) selPais.value = '';
+            poblarDepartamentos('', null, null);
+            actualizarEtiquetasImpuesto('', false);
+        }
+
+        if (cot.moneda && Object.prototype.hasOwnProperty.call(MONEDAS, cot.moneda)) {
+            moneda = cot.moneda;
+            const selMoneda = document.getElementById('cot-moneda');
+            if (selMoneda) selMoneda.value = moneda;
+            const lblUnit = document.getElementById('lbl-precio-unit');
+            if (lblUnit) lblUnit.textContent = `Precio Unit. (${moneda})`;
+        } else {
+            moneda = '';
+            const selMoneda = document.getElementById('cot-moneda');
+            if (selMoneda) selMoneda.value = '';
+            const lblUnit = document.getElementById('lbl-precio-unit');
+            if (lblUnit) lblUnit.textContent = 'Precio Unit.';
+        }
+
+        if (document.getElementById('inp-desc')) document.getElementById('inp-desc').value = String(cot.descPct ?? 0);
+        if (document.getElementById('inp-imp')) document.getElementById('inp-imp').value = String(cot.impPct ?? 0);
+
+        renglones = Array.isArray(cot.renglones)
+            ? cot.renglones.map(r => ({
+                id: r.id || `r-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,
+                concepto: r.concepto || 'Servicio',
+                cant: Number(r.cant) || 0,
+                baseUsd: Number(r.baseUsd) || 0,
+                precio: Number(r.precio) || 0
+            }))
+            : [];
+
+        actualizarCatalogoPrecios();
+        actualizarResumenCabecera();
+        renderTabla();
+        return true;
+    }
+
+    function visualizarCotizacionGuardada(folio) {
+        const cot = obtenerCotizacionesGuardadas().find(c => String(c.folio || '') === String(folio || ''));
+        if (!cot) return;
+        const num = parsearNumeroCotizacion(cot.folio) || Number(cot.numero) || 1;
+        guardarNumeroFolio(num);
+        actualizarVistaFolio();
+        cargarCotizacionGuardadaPorNumero(num);
+        mostrarEstadoBusquedaCotizacion(`Visualizando cotización ${cot.folio}.`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function editarCotizacionGuardada(folio) {
+        const cot = obtenerCotizacionesGuardadas().find(c => String(c.folio || '') === String(folio || ''));
+        if (!cot) return;
+        const num = parsearNumeroCotizacion(cot.folio) || Number(cot.numero) || 1;
+        guardarNumeroFolio(num);
+        actualizarVistaFolio();
+        cargarCotizacionGuardadaPorNumero(num);
+        mostrarEstadoBusquedaCotizacion(`Editando cotización ${cot.folio}. Al pulsar Enviar se actualizará este folio.`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => document.getElementById('cli-nombre')?.focus(), 250);
+    }
+
+    function eliminarCotizacionGuardada(folio) {
+        const filtrada = obtenerCotizacionesGuardadas().filter(c => String(c.folio || '') !== String(folio || ''));
+        guardarCotizacionesLista(filtrada);
+        renderizarCotizacionesRealizadas();
+    }
+
+    function limpiarCotizacionesRealizadas() {
+        if (!confirm('¿Borrar todas las cotizaciones realizadas guardadas en este navegador?')) return;
+        guardarCotizacionesLista([]);
+        renderizarCotizacionesRealizadas();
+    }
+
+    function renderizarCotizacionesRealizadas() {
+        const cont = document.getElementById('lista-cotizaciones-realizadas');
+        const badge = document.getElementById('badge-total-cotizaciones');
+        const filtro = (document.getElementById('buscar-cotizacion-realizada')?.value || '').trim().toLowerCase();
+        if (!cont) return;
+
+        const todas = obtenerCotizacionesGuardadas();
+        if (badge) badge.textContent = String(todas.length);
+
+        const visibles = filtro
+            ? todas.filter(c => {
+                const conceptos = Array.isArray(c.renglones) ? c.renglones.map(r => r.concepto).join(' ') : '';
+                return [c.folio, c.fecha, c.cliente, c.telefono, c.ubicacion, conceptos]
+                    .some(v => String(v || '').toLowerCase().includes(filtro));
+            })
+            : todas;
+
+        if (visibles.length === 0) {
+            cont.innerHTML = `
+            <div class="rounded-xl bg-navy-950/70 border border-slate-800 p-6 text-center text-xs text-slate-400">
+                ${todas.length === 0
+                    ? 'Sin cotizaciones realizadas aún. Usa el botón "Enviar" para guardar una cotización aquí.'
+                    : 'No hay cotizaciones que coincidan con la búsqueda.'}
+            </div>
+            `;
+            return;
+        }
+
+        cont.innerHTML = visibles.map(c => {
+            const listaConceptos = Array.isArray(c.renglones) && c.renglones.length > 0
+                ? c.renglones.map(r => `${esc(r.concepto)} (x${Number(r.cant) || 0})`).join(' · ')
+                : 'Sin renglones registrados.';
+            const totalFmt = fmt(Number(c.totales?.total) || 0, c.moneda || 'USD');
+
+            return `
+            <article class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="space-y-1.5 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">${esc(c.folio || 'COT')} · ${esc(c.fecha || '')}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-navy-900 border border-cyan-500/30 text-xs font-extrabold text-cyan-300">${esc(totalFmt)}</span>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-white truncate">${esc(c.cliente || 'Sin especificar')}</h4>
+                    <div class="text-xs text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+                        <span><i class="fa-solid fa-phone text-cyan-400 mr-1"></i>${esc(c.telefono || 'Sin especificar')}</span>
+                        <span><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i>${esc(c.ubicacion || 'Sin especificar')}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 truncate">${listaConceptos}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/80">
+                    <button type="button" onclick="visualizarCotizacionGuardada('${esc(c.folio)}')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-cyan-300 hover:text-navy-950 text-xs font-extrabold transition-all cursor-pointer">
+                        <i class="fa-regular fa-eye mr-1"></i> Visualizar
+                    </button>
+                    <button type="button" onclick="editarCotizacionGuardada('${esc(c.folio)}')"
+                            class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold transition-all cursor-pointer">
+                        <i class="fa-regular fa-pen-to-square mr-1"></i> Editar
+                    </button>
+                    <button type="button" onclick="eliminarCotizacionGuardada('${esc(c.folio)}')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-rose-500 text-slate-400 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                        <i class="fa-solid fa-trash mr-1"></i> Eliminar
+                    </button>
+                </div>
+            </article>
+            `;
+        }).join('');
+    }
+
+    function mostrarEstadoBusquedaCotizacion(mensaje, esError = false) {
+        const el = document.getElementById('busqueda-cot-estado');
+        if (!el) return;
+        el.textContent = mensaje;
+        el.classList.toggle('text-rose-400', esError);
+        el.classList.toggle('text-cyan-300', !esError);
+        el.classList.remove('hidden');
+    }
+
+    function actualizarVistaFolio() {
+        const num = obtenerNumeroFolio();
+        const fEl = document.getElementById('cot-folio');
+        if (fEl) fEl.textContent = formatearFolioDesdeNumero(num);
+
+        const btnAtras = document.getElementById('btn-ir-atras');
+        const btnSig = document.getElementById('btn-ir-siguiente');
+        if (btnAtras) {
+            const puedeAtras = num > 1;
+            btnAtras.disabled = !puedeAtras;
+            btnAtras.classList.toggle('opacity-45', !puedeAtras);
+            btnAtras.classList.toggle('pointer-events-none', !puedeAtras);
+            btnAtras.title = puedeAtras
+                ? `Cotización anterior (${formatearFolioDesdeNumero(num - 1)})`
+                : 'Estás en la primera cotización';
+        }
+        if (btnSig) {
+            btnSig.disabled = false;
+            btnSig.classList.remove('opacity-45', 'pointer-events-none');
+            btnSig.title = `Siguiente cotización (${formatearFolioDesdeNumero(num + 1)})`;
+        }
+    }
+
+    function enviarCotizacion() {
+        const guardada = guardarCotizacionActual();
+        const actual = obtenerNumeroFolio();
+        guardarNumeroFolio(actual + 1);
+        actualizarVistaFolio();
+        mostrarEstadoBusquedaCotizacion(`Cotización ${guardada.folio} guardada. Siguiente folio: ${folioActual()}.`);
+    }
+
+    function irAtras() {
+        const actual = obtenerNumeroFolio();
+        if (actual > 1) {
+            const destino = actual - 1;
+            guardarNumeroFolio(destino);
+            folioBuscadoFiltro = '';
+            actualizarVistaFolio();
+            cargarCotizacionGuardadaPorNumero(destino);
+            renderizarSolicitudesRecibidas();
+        }
+    }
+
+    function irSiguiente() {
+        const actual = obtenerNumeroFolio();
+        const destino = actual + 1;
+        guardarNumeroFolio(destino);
+        folioBuscadoFiltro = '';
+        actualizarVistaFolio();
+        cargarCotizacionGuardadaPorNumero(destino);
+        renderizarSolicitudesRecibidas();
+    }
+
+    function buscarPorNumeroCotizacion(e) {
+        e?.preventDefault();
+        const inp = document.getElementById('buscar-cotizacion-num');
+        const raw = inp ? inp.value.trim() : '';
+        const num = raw ? parsearNumeroCotizacion(raw) : obtenerNumeroFolio();
+
+        if (!num) {
+            mostrarEstadoBusquedaCotizacion('Ingresa un número válido (ej. 1 o COT-2026-000001).', true);
+            return;
+        }
+
+        guardarNumeroFolio(num);
+        const folioBuscado = formatearFolioDesdeNumero(num);
+        actualizarVistaFolio();
+        const cargadaGuardada = cargarCotizacionGuardadaPorNumero(num);
+
+        const solicitudes = obtenerSolicitudesGuardadas();
+        const coincidencias = solicitudes.filter(s =>
+            String(s.folio || '').toUpperCase() === folioBuscado.toUpperCase() ||
+            parsearNumeroCotizacion(s.folio) === num
+        );
+
+        if (coincidencias.length > 0) {
+            folioBuscadoFiltro = folioBuscado;
+            renderizarSolicitudesRecibidas();
+            mostrarEstadoBusquedaCotizacion(`Cotización ${folioBuscado} encontrada (${coincidencias.length} solicitud(es)).`);
+            const panel = document.getElementById('panel-solicitudes-recibidas');
+            if (panel) {
+                const top = panel.getBoundingClientRect().top + window.scrollY - 76;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                panel.classList.add('ring-2', 'ring-cyan-400/70');
+                setTimeout(() => panel.classList.remove('ring-2', 'ring-cyan-400/70'), 900);
+            }
+        } else {
+            folioBuscadoFiltro = '';
+            renderizarSolicitudesRecibidas();
+            mostrarEstadoBusquedaCotizacion(
+                cargadaGuardada
+                    ? `Cotización guardada ${folioBuscado} cargada.`
+                    : `Cotización activa: ${folioBuscado} (sin registros guardados con ese folio).`
+            );
+        }
+    }
+
+    function obtenerTextoUbicacion() {
+        const pData = PAISES_DATA[pais];
+        const paisNombre = pData ? pData.nombre : '';
+        const depto = document.getElementById('cli-depto')?.value || '';
+        const ciudad = document.getElementById('cli-ciudad')?.value || '';
+        const partes = [ciudad, depto, paisNombre].filter(Boolean);
+        return partes.length > 0 ? partes.join(', ') : 'Sin especificar';
+    }
+
+    function actualizarResumenCabecera() {
+        const nombre = (document.getElementById('cli-nombre')?.value || '').trim() || 'Sin especificar';
+        const tel = (document.getElementById('cli-tel')?.value || '').trim() || 'Sin especificar';
+        const ubi = obtenerTextoUbicacion();
+        const rNom = document.getElementById('res-cli-nombre');
+        const rTel = document.getElementById('res-cli-tel');
+        const rUbi = document.getElementById('res-cli-ubicacion');
+        if (rNom) rNom.textContent = nombre;
+        if (rTel) rTel.textContent = tel;
+        if (rUbi) rUbi.textContent = ubi;
+    }
+
+    function poblarDepartamentos(paisKey, deptoSeleccionado = null, ciudadSeleccionada = null) {
+        const lblDepto = document.getElementById('lbl-depto');
+        const selDepto = document.getElementById('cli-depto');
+        if (!selDepto) return;
+
+        if (!paisKey || !PAISES_DATA[paisKey]) {
+            if (lblDepto) lblDepto.textContent = 'Provincia / Departamento / Estado';
+            selDepto.innerHTML = '<option value="">Seleccione Provincia</option>';
+            selDepto.value = '';
+            poblarCiudades('', '', null);
+            return;
+        }
+
+        const pData = PAISES_DATA[paisKey];
+        if (lblDepto) lblDepto.textContent = pData.etiquetaDepto;
+        const deptos = Object.keys(pData.divisiones);
+        selDepto.innerHTML = [
+            '<option value="">Seleccione Provincia</option>',
+            ...deptos.map(d => `<option value="${esc(d)}">${esc(d)}</option>`)
+        ].join('');
+
+        const deptoFinal = (deptoSeleccionado && deptos.includes(deptoSeleccionado)) ? deptoSeleccionado : '';
+        selDepto.value = deptoFinal;
+        poblarCiudades(paisKey, deptoFinal, ciudadSeleccionada);
+    }
+
+    function poblarCiudades(paisKey, deptoNombre, ciudadSeleccionada = null) {
+        const selCiudad = document.getElementById('cli-ciudad');
+        if (!selCiudad) return;
+
+        if (!paisKey || !PAISES_DATA[paisKey] || !deptoNombre) {
+            selCiudad.innerHTML = '<option value="">Seleccione Ciudad</option>';
+            selCiudad.value = '';
+            return;
+        }
+
+        const pData = PAISES_DATA[paisKey];
+        const ciudades = pData.divisiones[deptoNombre] || [];
+        selCiudad.innerHTML = [
+            '<option value="">Seleccione Ciudad</option>',
+            ...ciudades.map(c => `<option value="${esc(c)}">${esc(c)}</option>`)
+        ].join('');
+
+        if (ciudadSeleccionada && ciudades.includes(ciudadSeleccionada)) {
+            selCiudad.value = ciudadSeleccionada;
+        } else {
+            selCiudad.value = '';
+        }
+    }
+
+    function cambiarDepto(deptoVal) {
+        poblarCiudades(pais, deptoVal);
+        actualizarResumenCabecera();
+    }
+
+    function actualizarEtiquetasImpuesto(paisKey, aplicarPorcentajeDefault = true) {
+        const lblImpInput = document.getElementById('lbl-impuesto-input');
+        const outImpNombre = document.getElementById('out-imp-nombre');
+        const inpImp = document.getElementById('inp-imp');
+        if (lblImpInput) lblImpInput.textContent = 'Impuesto %';
+        if (outImpNombre) outImpNombre.textContent = 'Impuesto';
+
+        if (!paisKey || !PAISES_DATA[paisKey]) {
+            if (inpImp) inpImp.value = '0';
+            return;
+        }
+
+        const pData = PAISES_DATA[paisKey];
+        if (aplicarPorcentajeDefault && inpImp) {
+            inpImp.value = String(pData.impPct);
+        }
+    }
+
+    function actualizarCatalogoPrecios() {
+        const sel = document.getElementById('sel-concepto');
+        if (!sel) return;
+        Array.from(sel.options).forEach(opt => {
+            if (!opt.value) {
+                opt.textContent = 'Seleccionar producto';
+                return;
+            }
+            const nombre = opt.value.split('|')[0] || '';
+            opt.textContent = nombre;
+        });
+        cargarPrecioCatalogo();
+    }
+
+    function cambiarMoneda(nuevaMoneda, sincronizarPais = true) {
+        if (!nuevaMoneda || !Object.prototype.hasOwnProperty.call(MONEDAS, nuevaMoneda)) {
+            moneda = '';
+            const selMoneda = document.getElementById('cot-moneda');
+            if (selMoneda) selMoneda.value = '';
+            const lblUnit = document.getElementById('lbl-precio-unit');
+            if (lblUnit) lblUnit.textContent = 'Precio Unit.';
+            actualizarCatalogoPrecios();
+            actualizarResumenCabecera();
+            renderTabla();
+            return;
+        }
+
+        const prevCfg = obtenerCfgMoneda(moneda);
+        const nextCfg = MONEDAS[nuevaMoneda];
+        if (nuevaMoneda !== moneda) {
+            renglones = renglones.map(r => {
+                const baseUsd = Number.isFinite(r.baseUsd) ? r.baseUsd : ((Number(r.precio) || 0) / prevCfg.rate);
+                return {
+                    ...r,
+                    baseUsd,
+                    precio: redondearMoneda(baseUsd * nextCfg.rate, nuevaMoneda)
+                };
+            });
+            moneda = nuevaMoneda;
+        }
+
+        const selMoneda = document.getElementById('cot-moneda');
+        if (selMoneda) selMoneda.value = moneda;
+        const lblUnit = document.getElementById('lbl-precio-unit');
+        if (lblUnit) lblUnit.textContent = `Precio Unit. (${moneda})`;
+
+        if (sincronizarPais && pais) {
+            const nuevoPais = (moneda === 'USD' && pais === 'PA') ? 'PA' : nextCfg.paisDefault;
+            if (nuevoPais && PAISES_DATA[nuevoPais] && nuevoPais !== pais) {
+                pais = nuevoPais;
+                const selPais = document.getElementById('cli-pais');
+                if (selPais) selPais.value = pais;
+                poblarDepartamentos(pais);
+            }
+            if (moneda === 'USD' && pais === 'PA') {
+                actualizarEtiquetasImpuesto('PA', true);
+            } else {
+                actualizarEtiquetasImpuesto(pais, true);
+            }
+        }
+
+        actualizarCatalogoPrecios();
+        actualizarResumenCabecera();
+        renderTabla();
+    }
+
+    function cambiarPais(nuevoPais) {
+        if (!nuevoPais || !PAISES_DATA[nuevoPais]) {
+            pais = '';
+            const selPais = document.getElementById('cli-pais');
+            if (selPais) selPais.value = '';
+            poblarDepartamentos('', null, null);
+            actualizarEtiquetasImpuesto('', true);
+            actualizarResumenCabecera();
+            recalcular();
+            return;
+        }
+
+        pais = nuevoPais;
+        const pData = PAISES_DATA[pais];
+        poblarDepartamentos(pais);
+        actualizarEtiquetasImpuesto(pais, true);
+
+        if (pData.moneda && pData.moneda !== moneda) {
+            cambiarMoneda(pData.moneda, false);
+        } else {
+            actualizarResumenCabecera();
+            recalcular();
+        }
+    }
+
+    function limpiarEstadoGuardado() {
+        try {
+            localStorage.removeItem(ESTADO_KEY);
+        } catch (_) {}
+    }
+
+    function cargarEstado() {
+        limpiarEstadoGuardado();
+        pais = '';
+        moneda = '';
+        renglones = [];
+
+        if (document.getElementById('cli-nombre')) document.getElementById('cli-nombre').value = '';
+        if (document.getElementById('cli-tel')) document.getElementById('cli-tel').value = '';
+        if (document.getElementById('inp-desc')) document.getElementById('inp-desc').value = '0';
+        if (document.getElementById('inp-imp')) document.getElementById('inp-imp').value = '0';
+        if (document.getElementById('inp-cant')) document.getElementById('inp-cant').value = '0';
+        if (document.getElementById('inp-precio')) document.getElementById('inp-precio').value = '0';
+
+        const selConcepto = document.getElementById('sel-concepto');
+        if (selConcepto) selConcepto.value = '';
+
+        const selPais = document.getElementById('cli-pais');
+        if (selPais) selPais.value = '';
+        const selMoneda = document.getElementById('cot-moneda');
+        if (selMoneda) selMoneda.value = '';
+
+        poblarDepartamentos('', null, null);
+        actualizarEtiquetasImpuesto('', true);
+
+        const lblUnit = document.getElementById('lbl-precio-unit');
+        if (lblUnit) lblUnit.textContent = 'Precio Unit.';
+        actualizarCatalogoPrecios();
+    }
+
+    function cargarPrecioCatalogo() {
+        const v = document.getElementById('sel-concepto')?.value || '';
+        const inp = document.getElementById('inp-precio');
+        if (!v) {
+            if (inp) inp.value = '0';
+            return;
+        }
+        const baseUsd = parseFloat(v.split('|')[1]);
+        if (inp && Number.isFinite(baseUsd)) {
+            const convertido = redondearMoneda(baseUsd * obtenerCfgMoneda(moneda).rate);
+            inp.value = String(convertido);
+        }
+    }
+
+    function agregarRenglon() {
+        const selVal = document.getElementById('sel-concepto')?.value || '';
+        if (!selVal) return;
+        const concepto = selVal.split('|')[0] || 'Servicio';
+        const cant = Math.max(0, parseInt(document.getElementById('inp-cant')?.value || '0', 10) || 0);
+        const precio = Math.max(0, parseFloat(document.getElementById('inp-precio')?.value || '0') || 0);
+        const rate = obtenerCfgMoneda(moneda).rate;
+        const baseUsd = precio / rate;
+        renglones.push({ id: `r-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, concepto, cant, baseUsd, precio });
+        if (document.getElementById('inp-cant')) document.getElementById('inp-cant').value = '0';
+        renderTabla();
+    }
+
+    function editarCant(id, val) {
+        const c = parseInt(val, 10);
+        if (!Number.isFinite(c) || c < 0) {
+            renglones = renglones.filter(r => r.id !== id);
+        } else {
+            const item = renglones.find(r => r.id === id);
+            if (item) item.cant = c;
+        }
+        renderTabla();
+    }
+
+    function editarPrecio(id, val) {
+        const p = parseFloat(val);
+        const item = renglones.find(r => r.id === id);
+        if (item && Number.isFinite(p) && p >= 0) {
+            const rate = obtenerCfgMoneda(moneda).rate;
+            item.precio = p;
+            item.baseUsd = p / rate;
+        }
+        renderTabla();
+    }
+
+    function borrarRenglon(id) {
+        renglones = renglones.filter(r => r.id !== id);
+        renderTabla();
+    }
+
+    function vaciarRenglones() {
+        renglones = [];
+        renderTabla();
+    }
+
+    function totales() {
+        const subtotal = renglones.reduce((s, r) => s + (Number(r.cant) || 0) * (Number(r.precio) || 0), 0);
+        const descPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('inp-desc')?.value || '0') || 0));
+        const impPct = (!pais || !PAISES_DATA[pais])
+            ? 0
+            : Math.max(0, Math.min(50, parseFloat(document.getElementById('inp-imp')?.value || '0') || 0));
+        const desc = subtotal * (descPct / 100);
+        const base = Math.max(0, subtotal - desc);
+        const imp = base * (impPct / 100);
+        const total = base + imp;
+        return { subtotal, descPct, desc, impPct, imp, total };
+    }
+
+    function recalcular() {
+        const t = totales();
+        const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setT('out-subtotal', fmt(t.subtotal));
+        setT('out-desc-pct', String(t.descPct));
+        setT('out-descuento', `-${fmt(t.desc)}`);
+        setT('out-imp-pct', String(t.impPct));
+        setT('out-impuesto', fmt(t.imp));
+        setT('out-total', fmt(t.total));
+    }
+
+    function renderTabla() {
+        const tb = document.getElementById('tbody-renglones');
+        if (!tb) return;
+        const stepAttr = (obtenerCfgMoneda(moneda).decimals === 0) ? '1' : '0.01';
+        if (renglones.length === 0) {
+            tb.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-slate-400">Sin renglones agregados.</td></tr>';
+        } else {
+            tb.innerHTML = renglones.map(r => {
+                const sub = (Number(r.cant) || 0) * (Number(r.precio) || 0);
+                return `
+                <tr>
+                    <td class="py-2.5 px-4 font-semibold text-white">${esc(r.concepto)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <input type="number" min="0" value="${r.cant}" onchange="editarCant('${esc(r.id)}', this.value)"
+                        class="campo-llenado w-16 px-2 py-1 rounded-lg bg-navy-950 border border-slate-700 text-white text-center text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 px-3 text-right">
+                        <input type="number" min="0" step="${stepAttr}" value="${r.precio}" onchange="editarPrecio('${esc(r.id)}', this.value)"
+                        class="campo-llenado w-28 px-2 py-1 rounded-lg bg-navy-950 border border-slate-700 text-cyan-300 text-right text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 px-4 text-right font-bold text-white whitespace-nowrap">${fmt(sub)}</td>
+                    <td class="no-print py-2.5 px-2 text-center">
+                        <button type="button" onclick="borrarRenglon('${esc(r.id)}')" class="w-7 h-7 rounded-lg bg-navy-950 hover:bg-rose-500 text-slate-400 hover:text-white text-xs cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+        recalcular();
+    }
+
+    function textoResumen() {
+        const t = totales();
+        const cli = (document.getElementById('cli-nombre')?.value || '').trim() || 'Sin especificar';
+        const tel = (document.getElementById('cli-tel')?.value || '').trim() || 'Sin especificar';
+        const ubi = obtenerTextoUbicacion();
+        const folio = folioActual();
+        const fecha = (document.getElementById('cot-fecha')?.textContent || '').trim() || formatearFechaDDMMAAAA(new Date());
+        const impNombre = document.getElementById('out-imp-nombre')?.textContent?.trim() || 'Impuesto';
+
+        const lines = [
+            '*COTIZADOR*',
+            '*INSTALACIONES KYG*',
+            '📱 +507 6684-6175 · ✉️ instalacioneskyg@gmail.com',
+            '📘 Facebook: Instalaciones Kyg · 📸 Instagram: Instalaciones Kyg',
+            '🌐 https://gustavoabm92.github.io/instalaciones-kyg/index.html',
+            '━━━━━━━━━━━━━━━━━━━━━━',
+            `*COTIZACION #:* ${folio}`,
+            `*Fecha:* ${fecha}`,
+            '━━━━━━━━━━━━━━━━━━━━━━',
+            `*Cliente:* ${cli}`,
+            `*Teléfono:* ${tel}`,
+            `*Ubicación:* ${ubi}`,
+            '━━━━━━━━━━━━━━━━━━━━━━',
+            '*CONCEPTO | CANT. | UNITARIO | SUBTOTAL*'
+        ];
+
+        if (renglones.length === 0) {
+            lines.push('Sin renglones agregados.');
+        } else {
+            renglones.forEach((r) => {
+                const cant = Number(r.cant) || 0;
+                const precio = Number(r.precio) || 0;
+                const sub = cant * precio;
+                lines.push(`• *${r.concepto}*`);
+                lines.push(`  Cant.: ${cant} | Unitario: ${fmt(precio)} | Subtotal: *${fmt(sub)}*`);
+            });
+        }
+
+        lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+        lines.push(`Subtotal: *${fmt(t.subtotal)}*`);
+        lines.push(`Descuento (${t.descPct}%): *-${fmt(t.desc)}*`);
+        lines.push(`${impNombre} (${t.impPct}%): *${fmt(t.imp)}*`);
+        lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+        lines.push(`*Total: ${fmt(t.total)}*`);
+        return lines.join('\n');
+    }
+
+    function textoCorreoLimpio() {
+        return textoResumen().replace(/\*/g, '');
+    }
+
+    function copiarResumenTexto() {
+        const txt = textoResumen();
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        const st = document.getElementById('copy-status');
+        if (st) {
+            st.textContent = 'Resumen copiado al portapapeles.';
+            st.classList.remove('hidden');
+            setTimeout(() => st.classList.add('hidden'), 2000);
+        }
+    }
+
+    function abrirWhatsAppCotizacion() {
+        const url = `https://wa.me/?text=${encodeURIComponent(textoResumen())}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function enviarPorCorreo() {
+        const folio = folioActual();
+        const cli = (document.getElementById('cli-nombre')?.value || '').trim();
+        const asunto = cli
+            ? `Cotización ${folio} - ${cli} | INSTALACIONES KYG`
+            : `Cotización ${folio} | INSTALACIONES KYG`;
+        const cuerpo = textoCorreoLimpio();
+        const mailtoUrl = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+
+        window.location.href = mailtoUrl;
+
+        const st = document.getElementById('copy-status');
+        if (st) {
+            st.textContent = 'Se abrió tu aplicación de correo con el texto de la cotización. Recuerda adjuntar el PDF si lo exportaste desde Imprimir.';
+            st.classList.remove('hidden');
+            setTimeout(() => st.classList.add('hidden'), 5000);
+        }
+    }
+
+    function obtenerSolicitudesGuardadas() {
+        try {
+            const raw = localStorage.getItem(SOLICITUDES_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarSolicitudesLista(lista) {
+        try {
+            localStorage.setItem(SOLICITUDES_STORAGE_KEY, JSON.stringify(lista));
+        } catch (_) {}
+    }
+
+    function toggleNuevaSolicitudRapida(forzar) {
+        const form = document.getElementById('form-solicitud-rapida');
+        if (!form) return;
+        const mostrar = typeof forzar === 'boolean' ? forzar : form.classList.contains('hidden');
+        form.classList.toggle('hidden', !mostrar);
+    }
+
+    function guardarSolicitudRapida(e) {
+        e?.preventDefault();
+        const nombre = (document.getElementById('sol-nombre')?.value || '').trim();
+        const telefono = (document.getElementById('sol-tel')?.value || '').trim();
+        const ubicacion = (document.getElementById('sol-ubi')?.value || '').trim() || 'No especificada';
+        const servicio = (document.getElementById('sol-srv')?.value || '').trim();
+        const mensaje = (document.getElementById('sol-msg')?.value || '').trim();
+        if (!nombre || !telefono || !servicio || !mensaje) return;
+        const lista = obtenerSolicitudesGuardadas();
+        lista.unshift({
+            id: `sol-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,
+            folio: folioActual(),
+            fecha: formatearFechaDDMMAAAA(new Date()),
+            nombre,
+            telefono,
+            ubicacion,
+            servicio,
+            mensaje
+        });
+        guardarSolicitudesLista(lista.slice(0, 200));
+        e.target.reset();
+        toggleNuevaSolicitudRapida(false);
+        renderizarSolicitudesRecibidas();
+    }
+
+    function cargarSolicitudEnCotizador(id) {
+        const sol = obtenerSolicitudesGuardadas().find(item => item.id === id);
+        if (!sol) return;
+
+        const nomEl = document.getElementById('cli-nombre');
+        const telEl = document.getElementById('cli-tel');
+        if (nomEl) nomEl.value = sol.nombre || '';
+        if (telEl) telEl.value = sol.telefono || '';
+
+        const ubiLower = String(sol.ubicacion || '').toLowerCase();
+        if (ubiLower) {
+            for (const [pKey, pVal] of Object.entries(PAISES_DATA)) {
+                let matched = false;
+                for (const [depto, ciudades] of Object.entries(pVal.divisiones)) {
+                    const cMatch = ciudades.find(c => ubiLower.includes(c.toLowerCase()));
+                    if (cMatch || ubiLower.includes(depto.toLowerCase())) {
+                        cambiarPais(pKey);
+                        poblarDepartamentos(pKey, depto, cMatch || '');
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched && ubiLower.includes(pVal.nombre.toLowerCase())) {
+                    cambiarPais(pKey);
+                    matched = true;
+                }
+                if (matched) break;
+            }
+        }
+
+        actualizarResumenCabecera();
+        mostrarEstadoBusquedaCotizacion(
+            `Solicitud ${sol.folio || ''} cargada (${sol.servicio || 'Servicio'}). Detalle: ${sol.mensaje || 'Sin detalles'}`
+        );
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function eliminarSolicitudRecibida(id) {
+        const filtrada = obtenerSolicitudesGuardadas().filter(item => item.id !== id);
+        guardarSolicitudesLista(filtrada);
+        renderizarSolicitudesRecibidas();
+    }
+
+    function limpiarSolicitudesRecibidas() {
+        if (!confirm('¿Borrar todas las solicitudes guardadas en este navegador?')) return;
+        guardarSolicitudesLista([]);
+        folioBuscadoFiltro = '';
+        renderizarSolicitudesRecibidas();
+    }
+
+    function renderizarSolicitudesRecibidas() {
+        const cont = document.getElementById('lista-solicitudes-cotizacion');
+        const badge = document.getElementById('badge-total-solicitudes');
+        const filtro = (document.getElementById('buscar-solicitud')?.value || '').trim().toLowerCase();
+        if (!cont) return;
+        const todas = obtenerSolicitudesGuardadas();
+        if (badge) badge.textContent = String(todas.length);
+
+        let visibles = todas;
+        if (folioBuscadoFiltro) {
+            visibles = visibles.filter(s => String(s.folio || '').toUpperCase() === folioBuscadoFiltro.toUpperCase());
+        }
+        if (filtro) {
+            visibles = visibles.filter(s =>
+                [s.folio, s.nombre, s.correo, s.telefono, s.ubicacion, s.servicio, s.mensaje]
+                    .some(v => String(v || '').toLowerCase().includes(filtro))
+            );
+        }
+
+        if (visibles.length === 0) {
+            cont.innerHTML = `
+            <div class="rounded-xl bg-navy-950/70 border border-slate-800 p-6 text-center text-xs text-slate-400">
+                ${todas.length === 0
+                    ? 'Sin solicitudes guardadas aún. Las enviadas desde solicitud.html aparecerán aquí automáticamente.'
+                    : 'No hay resultados para ese filtro.'}
+            </div>
+            `;
+            return;
+        }
+
+        cont.innerHTML = visibles.map(s => `
+        <article class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">${esc(s.folio || 'SOL')} · ${esc(s.fecha || '')}</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-navy-900 border border-slate-700 text-[11px] font-semibold text-cyan-300">${esc(s.servicio || 'Servicio')}</span>
+                </div>
+                <h4 class="text-sm font-extrabold text-white truncate">${esc(s.nombre || 'Cliente')}</h4>
+                <div class="text-xs text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+                    <span><i class="fa-solid fa-phone text-cyan-400 mr-1"></i>${esc(s.telefono || 'N/A')}</span>
+                    ${s.correo ? `<span><i class="fa-solid fa-envelope text-cyan-400 mr-1"></i>${esc(s.correo)}</span>` : ''}
+                    <span><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i>${esc(s.ubicacion || 'N/A')}</span>
+                </div>
+                <p class="text-xs text-slate-400">${esc(s.mensaje || '')}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/80">
+                <button type="button" onclick="cargarSolicitudEnCotizador('${esc(s.id)}')"
+                        class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-white text-navy-950 text-xs font-extrabold transition-all cursor-pointer">
+                    <i class="fa-solid fa-arrow-up-from-bracket mr-1"></i> Usar en cotización
+                </button>
+                <button type="button" onclick="eliminarSolicitudRecibida('${esc(s.id)}')"
+                        class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-rose-500 text-slate-400 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                    <i class="fa-solid fa-trash mr-1"></i> Eliminar
+                </button>
+            </div>
+        </article>
+        `).join('');
+    }
+
+    window.irAtras = irAtras;
+    window.irSiguiente = irSiguiente;
+    window.buscarPorNumeroCotizacion = buscarPorNumeroCotizacion;
+    window.enviarCotizacion = enviarCotizacion;
+    window.obtenerCotizacionesGuardadas = obtenerCotizacionesGuardadas;
+    window.visualizarCotizacionGuardada = visualizarCotizacionGuardada;
+    window.editarCotizacionGuardada = editarCotizacionGuardada;
+    window.eliminarCotizacionGuardada = eliminarCotizacionGuardada;
+    window.limpiarCotizacionesRealizadas = limpiarCotizacionesRealizadas;
+    window.renderizarCotizacionesRealizadas = renderizarCotizacionesRealizadas;
+    window.actualizarResumenCabecera = actualizarResumenCabecera;
+    window.cargarPrecioCatalogo = cargarPrecioCatalogo;
+    window.agregarRenglon = agregarRenglon;
+    window.editarCant = editarCant;
+    window.editarPrecio = editarPrecio;
+    window.borrarRenglon = borrarRenglon;
+    window.vaciarRenglones = vaciarRenglones;
+    window.cambiarMoneda = cambiarMoneda;
+    window.cambiarPais = cambiarPais;
+    window.cambiarDepto = cambiarDepto;
+    window.recalcular = recalcular;
+    window.copiarResumenTexto = copiarResumenTexto;
+    window.abrirWhatsAppCotizacion = abrirWhatsAppCotizacion;
+    window.enviarPorCorreo = enviarPorCorreo;
+    window.toggleNuevaSolicitudRapida = toggleNuevaSolicitudRapida;
+    window.guardarSolicitudRapida = guardarSolicitudRapida;
+    window.cargarSolicitudEnCotizador = cargarSolicitudEnCotizador;
+    window.eliminarSolicitudRecibida = eliminarSolicitudRecibida;
+    window.limpiarSolicitudesRecibidas = limpiarSolicitudesRecibidas;
+    window.renderizarSolicitudesRecibidas = renderizarSolicitudesRecibidas;
+
+    function inicializarCotizador() {
+        const dEl = document.getElementById('cot-fecha');
+        const numInicial = obtenerNumeroFolio();
+        actualizarVistaFolio();
+        if (dEl) dEl.textContent = formatearFechaDDMMAAAA(new Date());
+        cargarEstado();
+        cargarCotizacionGuardadaPorNumero(numInicial);
+        actualizarResumenCabecera();
+        renderTabla();
+        renderizarCotizacionesRealizadas();
+        renderizarSolicitudesRecibidas();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', inicializarCotizador);
+    } else {
+        inicializarCotizador();
+    }
+
+    window.addEventListener('storage', (event) => {
+        if (event.key === SOLICITUDES_STORAGE_KEY) {
+            renderizarSolicitudesRecibidas();
+        }
+        if (event.key === COTIZACIONES_GUARDADAS_KEY) {
+            renderizarCotizacionesRealizadas();
+        }
+        if (event.key === FOLIO_KEY) {
+            actualizarVistaFolio();
+        }
+    });
+
+    window.addEventListener('focus', () => {
+        renderizarSolicitudesRecibidas();
+        renderizarCotizacionesRealizadas();
+        actualizarVistaFolio();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            renderizarSolicitudesRecibidas();
+            renderizarCotizacionesRealizadas();
+        }
+    });
+</script>
+<style>
+    .lista-scroll::-webkit-scrollbar {
+        width: 7px;
+    }
+    .lista-scroll::-webkit-scrollbar-track {
+        background: #040914;
+        border-radius: 9999px;
+    }
+    .lista-scroll::-webkit-scrollbar-thumb {
+        background: #1d3557;
+        border-radius: 9999px;
+    }
+    .lista-scroll::-webkit-scrollbar-thumb:hover {
+        background: #22d3ee;
+    }
+    .campo-llenado {
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .campo-llenado:hover {
+        background-color: #112240;
+        border-color: #22d3ee;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.14);
+    }
+    @media print {
+        .no-print { display: none !important; }
+        body,
+        body * {
+            color: #000000 !important;
+        }
+        body {
+            background: #ffffff !important;
+        }
+        .print-sheet,
+        .print-sheet div,
+        .print-sheet table,
+        .print-sheet thead,
+        .print-sheet tbody,
+        .print-sheet tr,
+        .print-sheet th,
+        .print-sheet td,
+        .print-sheet input {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border-color: #000000 !important;
+            box-shadow: none !important;
+        }
+        .print-sheet {
+            border: 1px solid #000000 !important;
+        }
+        .print-sheet .marca-kyg-print,
+        .print-sheet .marca-kyg-print * {
+            color: #000000 !important;
+            background: #0A1628 !important;
+            background-color: #0A1628 !important;
+            padding: 2px 6px !important;
+            border-radius: 6px !important;
+        }
+        .print-sheet .marca-kyg-kyg {
+            color: #22D3EE !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+        }
+    }
+</style>
+</body>
+</html>
